@@ -44,7 +44,7 @@
             --card-hover-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
         
-        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         body { background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; padding-bottom: 0px; }
         
         /* بوابة تسجيل الدخول أصبحت Modal يمكن إغلاقها */
@@ -56,9 +56,9 @@
         }
         .login-box {
             background: #1e293b; position: relative;
-            padding: 36px 26px; border-radius: 24px; border: 2px solid #f59e0b;
+            padding: 35px 25px; border-radius: 24px; border: 2px solid #f59e0b;
             box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-            max-width: 440px; width: 100%; text-align: center;
+            max-width: 520px; width: 100%; text-align: center;
         }
         .close-login-btn {
             position: absolute; top: 15px; left: 15px; background: rgba(255,255,255,0.1);
@@ -66,8 +66,34 @@
             font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
         .close-login-btn:hover { background: #ef4444; }
-        .login-box h2 { font-weight: 900; margin-bottom: 10px; font-size: 1.65rem; color: #ffffff; }
-        .login-box p { color: #cbd5e1; font-weight: 600; margin-bottom: 22px; font-size: 0.95rem; }
+        .login-box h2 { font-weight: 900; margin-bottom: 8px; font-size: 1.6rem; color: #ffffff; }
+        .login-box p { color: #cbd5e1; font-weight: 600; margin-bottom: 20px; font-size: 0.95rem; }
+
+        /* 🎴 كروت اختيار المرحلة داخل بوابة الدخول */
+        .modal-grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0 10px 0; }
+        @media (max-width: 480px) { .modal-grade-grid { grid-template-columns: 1fr; } }
+        .modal-grade-card {
+            background: #0f172a; border: 2px solid #334155; border-radius: 16px; padding: 16px 10px;
+            cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .modal-grade-card:hover { transform: translateY(-4px); border-color: #f59e0b; background: #1e293b; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); }
+        .modal-grade-card.card-6 { border-color: #eab308; }
+        .modal-grade-card.card-1_prep { border-color: #8b5cf6; }
+        .modal-grade-card.card-2_prep { border-color: #10b981; }
+        .modal-grade-card.card-3_prep { border-color: #f97316; }
+        .modal-grade-card .grade-icon { font-size: 2rem; line-height: 1; }
+        .modal-grade-card .grade-name { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+        
+        .selected-grade-badge {
+            background: rgba(245, 158, 11, 0.15); border: 1.5px solid #f59e0b; color: #ffe066;
+            padding: 8px 16px; border-radius: 50px; font-weight: 800; font-size: 0.95rem; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-change-grade {
+            background: transparent; border: 1px solid #64748b; color: #cbd5e1; padding: 8px 14px; border-radius: 10px;
+            font-size: 0.85rem; font-weight: 700; cursor: pointer; margin-top: 10px; width: 100%;
+        }
+        .btn-change-grade:hover { background: rgba(255,255,255,0.1); color: white; }
 
         /* تنسيق نافذة التحذير الأمني الذكية */
         #security-modal {
@@ -77,12 +103,12 @@
             z-index: 20000; color: white; padding: 20px; text-align: center;
         }
         .warning-box {
-            background: #1e293b; padding: 36px 26px; border-radius: 24px;
+            background: #1e293b; padding: 40px 30px; border-radius: 24px;
             border: 2px solid #ef4444; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
             max-width: 465px; width: 100%;
         }
-        .warning-box h3 { color: #ef4444; font-weight: 900; font-size: 1.55rem; margin-bottom: 14px; }
-        .warning-box p { color: #cbd5e1; font-weight: 600; font-size: 1.02rem; margin-bottom: 24px; line-height: 1.7; }
+        .warning-box h3 { color: #ef4444; font-weight: 900; font-size: 1.6rem; margin-bottom: 15px; }
+        .warning-box p { color: #cbd5e1; font-weight: 600; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.7; }
         .warning-btns { display: flex; gap: 15px; }
         .btn-agree { background: #22c55e; width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border:none; color:white; cursor:pointer;}
         .btn-agree:hover { background: #16a34a; transform: translateY(-2px); }
@@ -97,32 +123,30 @@
         .video-popup-container {
             background: #1e293b; width: 100%; max-width: 900px; border-radius: 24px;
             border: 2px solid #f59e0b; overflow: hidden; position: relative;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7); transition: all 0.3s ease;
         }
-        .video-popup-titlebar {
-            padding: 12px 18px; background: #0f172a; color: #f8fafc;
-            font-weight: 800; font-size: 0.95rem; border-bottom: 1px solid #334155;
-            padding-left: 105px; text-align: right;
-        }
+        /* زر إغلاق الفيديو */
         .close-video-btn {
-            position: absolute; top: 10px; left: 12px; background: rgba(255,255,255,0.18);
-            border: none; color: white; width: 36px; height: 36px; border-radius: 50%;
-            font-size: 15px; cursor: pointer; z-index: 100; display: flex; align-items: center; justify-content: center;
+            position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.2);
+            border: none; color: white; width: 38px; height: 38px; border-radius: 50%;
+            font-size: 16px; cursor: pointer; z-index: 100; display: flex; align-items: center; justify-content: center;
         }
         .close-video-btn:hover { background: #ef4444; }
+        /* زر تكبير الشاشة */
         .expand-video-btn {
-            position: absolute; top: 10px; left: 56px; background: rgba(255,255,255,0.18);
-            border: none; color: white; width: 36px; height: 36px; border-radius: 50%;
-            font-size: 17px; cursor: pointer; z-index: 100; display: flex; align-items: center; justify-content: center; font-weight: bold;
+            position: absolute; top: 12px; left: 58px; background: rgba(255,255,255,0.2);
+            border: none; color: white; width: 38px; height: 38px; border-radius: 50%;
+            font-size: 18px; cursor: pointer; z-index: 100; display: flex; align-items: center; justify-content: center; font-weight: bold;
         }
         .expand-video-btn:hover { background: #3b82f6; }
         
+        /* 🔥 الزر العائم الجديد لإغلاق الفيديو */
         .floating-close-video-btn {
-            position: fixed; bottom: 25px; right: 25px; width: 56px; height: 56px; border-radius: 50%;
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%;
             background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: none;
             box-shadow: 0 10px 25px rgba(239, 68, 68, 0.5); cursor: pointer; z-index: 30001; display: none; align-items: center; justify-content: center;
         }
-        .floating-close-video-btn:hover { transform: scale(1.08) translateY(-2px); }
+        .floating-close-video-btn:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 15px 30px rgba(239, 68, 68, 0.7); }
 
         .video-ratio-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
         .video-ratio-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
@@ -151,112 +175,88 @@
         .top-left-controls { position: absolute; top: 18px; left: 4%; z-index: 100; }
         
         @media (max-width: 600px) {
-            .hero-header { padding-top: 78px; padding-bottom: 38px; }
+            .hero-header { padding-top: 75px; }
             .top-right-controls { top: 14px; right: 12px; }
             .top-left-controls { top: 14px; left: 12px; }
-            .brand-center h1 { font-size: 1.9rem !important; }
-            .brand-center p { font-size: 1.05rem !important; padding: 3px 18px !important; }
-            .teacher-avatar-lg { width: 115px !important; height: 115px !important; }
         }
 
-        .brand-center { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .brand-center { display: flex; flex-direction: column; align-items: center; gap: 15px; }
         
         .teacher-avatar-lg {
             width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
             border: 4px solid #f59e0b; box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), inset 0 0 15px rgba(0,0,0,0.5); background-color: white;
         }
-        .teacher-avatar-lg:hover { transform: scale(1.04); box-shadow: 0 0 40px rgba(245, 158, 11, 0.7); border-color: #ffe066; }
+        .teacher-avatar-lg:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(245, 158, 11, 0.7); border-color: #ffe066; }
         .brand-center h1 { color: #ffffff; font-size: 2.4rem; font-weight: 900; text-shadow: 0 4px 8px rgba(0,0,0,0.4); }
         .brand-center p { 
             background: var(--accent-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             font-size: 1.3rem; font-weight: 800; border: 2px solid #f59e0b; padding: 4px 25px;
-            border-radius: 50px; background-color: rgba(245, 158, 11, 0.05); margin-top: 4px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.1);
+            border-radius: 50px; background-color: rgba(245, 158, 11, 0.05); margin-top: 5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.1);
         }
 
-        .container { padding: 32px 5%; max-width: 1400px; margin: auto; }
+        .container { padding: 35px 5%; max-width: 1400px; margin: auto; }
         .motivation-container {
             background: white; border-left: 5px solid #f59e0b; border-right: 5px solid #f59e0b;
-            border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 28px; box-shadow: var(--card-shadow);
+            border-radius: 16px; padding: 25px; text-align: center; margin-bottom: 30px; box-shadow: var(--card-shadow);
         }
         body.dark-mode .motivation-container { background: #1e293b; }
-        .motivation-container h2 { font-size: 1.35rem; color: #1c2541; font-weight: 800; margin-bottom: 8px; }
+        .motivation-container h2 { font-size: 1.4rem; color: #1c2541; font-weight: 800; margin-bottom: 10px; }
         body.dark-mode .motivation-container h2 { color: #f8fafc; }
-        .motivation-container p { color: var(--text-muted); font-size: 1.02rem; font-weight: 600; }
+        .motivation-container p { color: var(--text-muted); font-size: 1.05rem; font-weight: 600; }
 
         .install-pwa-btn {
             display: none; align-items: center; justify-content: center; gap: 12px;
             background: linear-gradient(135deg, #f59e0b, #ea580c); color: white; border: none;
-            padding: 15px 26px; border-radius: 18px; font-size: 1.12rem; font-weight: 900; cursor: pointer;
+            padding: 16px 28px; border-radius: 18px; font-size: 1.18rem; font-weight: 900; cursor: pointer;
             margin: 0 auto 25px auto; max-width: 550px; width: 100%;
-            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.4);
+            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.4); animation: pulseBtn 2s infinite;
         }
-        .install-pwa-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(234, 88, 12, 0.55); }
+        .install-pwa-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 35px rgba(234, 88, 12, 0.6); }
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
 
-        .back-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #e2e8f0; }
+        .back-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #e2e8f0; }
         body.dark-mode .back-bar { border-bottom-color: #334155; }
         .back-btn {
-            background: white; color: #1c2541; border: 2px solid #1c2541; padding: 10px 18px;
+            background: white; color: #1c2541; border: 2px solid #1c2541; padding: 10px 20px;
             border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
         }
         body.dark-mode .back-btn { background: #1e293b; color: #f8fafc; border-color: #334155; }
         .back-btn:hover { background: #1c2541; color: white; }
         body.dark-mode .back-btn:hover { background: #f8fafc; color: #0f172a; }
-        .current-grade-title { font-size: 1.45rem; font-weight: 800; color: var(--text-dark); }
+        .current-grade-title { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); }
 
-        /* تبويبات الترم الأول والثاني */
-        .term-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-        .term-btn {
-            padding: 14px 16px; border: 2px solid #e2e8f0; background: white; color: var(--text-dark);
-            border-radius: 16px; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: var(--card-shadow);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-        }
-        body.dark-mode .term-btn { background: #1e293b; border-color: #334155; }
-        .term-btn:hover { border-color: #2563eb; }
-        .term-btn.active { background: linear-gradient(135deg, #1c2541, #2563eb); border-color: #2563eb; color: white; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25); }
-        .term-count-pill {
-            background: rgba(255, 255, 255, 0.18); padding: 2px 10px; border-radius: 50px; font-size: 0.85rem;
-        }
-        .term-btn:not(.active) .term-count-pill { background: #e2e8f0; color: #334155; }
-        body.dark-mode .term-btn:not(.active) .term-count-pill { background: #334155; color: #e2e8f0; }
-
-        .controls-container { background: white; padding: 18px 20px; border-radius: 16px; box-shadow: var(--card-shadow); margin-bottom: 30px; display: flex; flex-direction: column; gap: 14px; }
+        .controls-container { background: white; padding: 20px; border-radius: 16px; box-shadow: var(--card-shadow); margin-bottom: 35px; display: flex; flex-direction: column; gap: 15px; }
         body.dark-mode .controls-container { background: #1e293b; }
-        .search-box-wrapper { position: relative; width: 100%; display: flex; align-items: center; gap: 8px; }
-        .search-box-wrapper input { padding-right: 42px; }
-        .search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-        .clear-search-btn {
-            background: #e2e8f0; color: #334155; border: none; border-radius: 10px;
-            padding: 10px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; white-space: nowrap; display: none;
-        }
-        body.dark-mode .clear-search-btn { background: #334155; color: #f8fafc; }
-        .clear-search-btn:hover { background: #ef4444; color: white; }
+        .search-box-wrapper { position: relative; width: 100%; }
+        .search-box-wrapper input { padding-right: 45px; }
+        .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
         
         .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
-        .filter-btn { padding: 8px 20px; border: 2px solid #e2e8f0; background: #f8fafc; color: var(--text-dark); border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+        .filter-btn { padding: 8px 22px; border: 2px solid #e2e8f0; background: #f8fafc; color: var(--text-dark); border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
         body.dark-mode .filter-btn { background: #0f172a; border-color: #334155; }
         .filter-btn:hover { border-color: #f59e0b; color: #f59e0b; }
         .filter-btn.active { background: #f59e0b; border-color: #f59e0b; color: white; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
 
-        .progress-section { background: rgba(245, 158, 11, 0.06); border: 1px dashed #f59e0b; padding: 14px 20px; border-radius: 14px; margin-bottom: 20px; }
-        .progress-info { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.98rem; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+        .progress-section { background: rgba(245, 158, 11, 0.05); border: 1px dashed #f59e0b; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; }
+        .progress-info { display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
         .progress-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
         body.dark-mode .progress-bar-bg { background: #334155; }
         .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #059669); border-radius: 10px; transition: width 0.5s ease; }
 
-        .student-status-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; min-height: 34px;}
+        .student-status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; min-height: 35px;}
         .branch-badge { font-size: 0.8rem; font-weight: 800; padding: 3px 12px; border-radius: 50px; color: white; }
         .bg-branch-jabr { background: #3b82f6; }
         .bg-branch-handasa { background: #8b5cf6; }
         .bg-branch-ehsa { background: #ec4899; }
-        .bg-branch-moragaat { background: #06b6d4; }
-
-        .duration-tag { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); background: rgba(100, 116, 139, 0.12); padding: 3px 10px; border-radius: 50px; }
-        .exam-score-tag { font-size: 0.78rem; font-weight: 800; color: #047857; background: #d1fae5; padding: 3px 10px; border-radius: 50px; }
-        body.dark-mode .exam-score-tag { color: #a7f3d0; background: #064e3b; }
+        .bg-branch-moragaat { background: #06b6d4; } /* شارة فرع المراجعات */
 
         .done-toggle-btn {
             display: flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 50px;
-            border: 2px solid #cbd5e1; background: transparent; color: var(--text-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+            border: 2px solid #cbd5e1; background: transparent; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; cursor: pointer;
         }
         body.dark-mode .done-toggle-btn { border-color: #475569; }
         .done-toggle-btn.completed { background: #dcfce7; border-color: #22c55e; color: #15803d; }
@@ -267,27 +267,26 @@
             padding: 10px 18px; border: none; border-radius: 12px; cursor: pointer; 
             color: white; font-size: 0.9rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
-        .btn-header { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(5px); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .btn-header { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(5px); }
         .btn-header:hover { background: #ffffff; color: #0b132b; border-color: #ffffff; }
         .btn-login-trigger { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: 1px solid #f59e0b; }
         .btn-login { background: linear-gradient(135deg, #1c2541, #2563eb); width: 100%; padding: 14px; margin-top: 5px;}
 
-        input, select { width: 100%; padding: 13px 16px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; font-weight: 600; background: #f8fafc; color: #0f172a;}
+        input, select { width: 100%; padding: 14px 18px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; font-weight: 600; background: #f8fafc; color: #0f172a;}
         body.dark-mode input, body.dark-mode select { background: #f8fafc; border-color: #334155; }
         input:focus, select:focus { outline: none; border-color: #2563eb; background: white; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }
-        @media (max-width: 480px) { .grid { grid-template-columns: 1fr; gap: 20px; } }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 35px; }
         
         .grade-card { background: white; border: 1px solid #e2e8f0; border-radius: 24px; overflow: hidden; cursor: pointer; box-shadow: var(--card-shadow); display: flex; flex-direction: column; position: relative; }
         body.dark-mode .grade-card { background: #1e293b; border-color: #334155; }
-        .grade-card:hover { transform: translateY(-6px); box-shadow: var(--card-hover-shadow); }
-        .grade-img-wrapper { width: 100%; height: 165px; overflow: hidden; background: #cbd5e1; position: relative; }
+        .grade-card:hover { transform: translateY(-8px); box-shadow: var(--card-hover-shadow); }
+        .grade-img-wrapper { width: 100%; height: 160px; overflow: hidden; background: #cbd5e1; position: relative; }
         .grade-img { width: 100%; height: 100%; object-fit: cover; }
-        .grade-card:hover .grade-img { transform: scale(1.04); }
-        .grade-content { padding: 22px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
-        .grade-content h3 { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+        .grade-card:hover .grade-img { transform: scale(1.05); }
+        .grade-content { padding: 25px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .grade-content h3 { font-size: 1.45rem; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
         body.dark-mode .grade-content h3 { color: #f8fafc; }
         .grade-content p { color: var(--text-muted); font-weight: 600; font-size: 0.95rem; }
 
@@ -298,20 +297,20 @@
 
         .card { background: white; border-radius: 24px; overflow: hidden; box-shadow: var(--card-shadow); border: 1px solid #e2e8f0; display: flex; flex-direction: column; position: relative; }
         body.dark-mode .card { background: #1e293b; border-color: #334155; }
-        .card:hover { transform: translateY(-7px); box-shadow: var(--card-hover-shadow); border-color: #cbd5e1; }
-        .card-img-wrapper { position: relative; width: 100%; height: 185px; overflow: hidden; background: #e2e8f0; }
+        .card:hover { transform: translateY(-10px); box-shadow: var(--card-hover-shadow); border-color: #cbd5e1; }
+        .card-img-wrapper { position: relative; width: 100%; height: 190px; overflow: hidden; background: #e2e8f0; }
         body.dark-mode .card-img-wrapper { background: #334155; }
         .card-img { width: 100%; height: 100%; object-fit: cover; }
-        .card-content { padding: 22px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-title { font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 14px; line-height: 1.5; }
+        .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin-bottom: 15px; line-height: 1.5; }
         body.dark-mode .card-title { color: #f8fafc; }
         
         .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
         .link-btn {
-            color: white; border: none; padding: 11px 8px; border-radius: 12px; text-decoration: none; font-size: 0.84rem; font-weight: 700;
-            display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); cursor: pointer;
+            color: white; border: none; padding: 12px 8px; border-radius: 12px; text-decoration: none; font-size: 0.85rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); cursor: pointer;
         }
-        .link-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.14); opacity: 0.96; }
+        .link-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.12); opacity: 0.95; }
         
         .btn-expl { background: var(--btn-expl-grad); }
         .btn-notes { background: var(--btn-notes-grad); }
@@ -320,24 +319,24 @@
         .btn-essay { background: var(--btn-essay-grad); }
         .btn-exam { background: var(--btn-exam-grad); font-weight: 800; }
 
-        .card.is-locked { filter: grayscale(100%) opacity(0.65); cursor: pointer; position: relative; }
+        .card.is-locked { filter: grayscale(100%) opacity(0.65); cursor: not-allowed; position: relative; }
         .lock-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; gap: 8px; }
         .lock-badge { background: #1e293b; color: #f59e0b; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.4); border: 2px solid #f59e0b; }
         .lock-text { background: #1e293b; color: #f8fafc; font-size: 0.8rem; font-weight: 800; padding: 4px 14px; border-radius: 50px; border: 1px solid #f59e0b; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
 
         .floating-back-btn {
-            position: fixed; bottom: 25px; left: 25px; width: 56px; height: 56px; border-radius: 50%;
+            position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; border-radius: 50%;
             background: linear-gradient(135deg, #ffe066, #f59e0b); color: #0b132b; border: none;
             box-shadow: 0 10px 25px rgba(245, 158, 11, 0.5); cursor: pointer; z-index: 9999; display: none; align-items: center; justify-content: center;
         }
-        .floating-back-btn:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 15px 30px rgba(245, 158, 11, 0.7); }
+        .floating-back-btn:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 15px 30px rgba(245, 158, 11, 0.7); }
 
         footer { background: #0b132b; color: white; padding: 40px 5%; text-align: center; border-top: 4px solid #f59e0b; margin-top: 60px; }
         .footer-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; color: #ffe066; }
         .footer-desc { color: #94a3b8; font-size: 1rem; margin-bottom: 25px; }
-        .social-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-        .social-btn { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 50px; text-decoration: none; color: white; font-weight: 700; font-size: 0.92rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .social-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(255,255,255,0.1); }
+        .social-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .social-btn { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 50px; text-decoration: none; color: white; font-weight: 700; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .social-btn:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(255,255,255,0.1); }
         .bg-whatsapp { background: #25d366; }
         .bg-telegram { background: #0088cc; }
         .bg-facebook { background: #1877f2; }
@@ -350,7 +349,6 @@
 <!-- 🎬 الشاشة المنبثقة الذكية لعرض فيديوهات اليوتيوب داخل المنصة -->
 <div id="video-popup-overlay">
     <div class="video-popup-container" id="video-popup-container">
-        <div class="video-popup-titlebar" id="video-popup-title">مشاهدة الدرس</div>
         <button class="close-video-btn" onclick="closeVideoModal()" title="إغلاق الفيديو">✕</button>
         <button class="expand-video-btn" onclick="toggleFullScreenVideo()" title="تكبير الشاشة">⛶</button>
         <div class="video-ratio-wrapper">
@@ -358,7 +356,7 @@
         </div>
     </div>
     <button id="floating-close-video-btn" class="floating-close-video-btn" onclick="closeVideoModal()" title="الرجوع للمنصة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:26px; height:26px; transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:28px; height:28px; transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
     </button>
 </div>
 
@@ -366,11 +364,43 @@
 <div id="login-overlay">
     <div class="login-box">
         <button class="close-login-btn" onclick="closeLoginModal()">✕</button>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="width: 55px; height: 55px; margin-bottom: 15px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-        <h2>بوابة المؤسس التعليمية 🏰</h2>
-        <p>هذا المحتوى حصري للمشتركين! أدخل كود الاشتراك لفتح جميع الدروس في الترم الأول والثاني:</p>
-        <input type="text" id="student-code-input" placeholder="🔐 أدخل الكود هنا (مثال: Mo_4321)..." onkeydown="if(event.key==='Enter') checkStudent()" style="text-align: center; font-size: 1.1rem; margin-bottom: 18px;">
-        <button class="btn btn-login" onclick="checkStudent()">🚀 تفعيل وفتح المنصة الآن</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="width: 50px; height: 50px; margin-bottom: 10px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        
+        <!-- الخطوة الأولى: اختيار المرحلة الدراسية عبر كروت كبيرة -->
+        <div id="login-step-1">
+            <h2>بوابة المؤسس التعليمية 🏰</h2>
+            <p>اختر صفك الدراسي أولاً للبدء:</p>
+            <div class="modal-grade-grid">
+                <div class="modal-grade-card card-6" onclick="selectLoginGrade('6', 'الصف السادس الابتدائي')">
+                    <span class="grade-icon">📐</span>
+                    <span class="grade-name">الصف السادس الابتدائي</span>
+                </div>
+                <div class="modal-grade-card card-1_prep" onclick="selectLoginGrade('1_prep', 'الصف الأول الاعدادي')">
+                    <span class="grade-icon">📘</span>
+                    <span class="grade-name">الصف الأول الاعدادي</span>
+                </div>
+                <div class="modal-grade-card card-2_prep" onclick="selectLoginGrade('2_prep', 'الصف الثاني الاعدادي')">
+                    <span class="grade-icon">📗</span>
+                    <span class="grade-name">الصف الثاني الاعدادي</span>
+                </div>
+                <div class="modal-grade-card card-3_prep" onclick="selectLoginGrade('3_prep', 'الصف الثالث الاعدادي')">
+                    <span class="grade-icon">📙</span>
+                    <span class="grade-name">الصف الثالث الاعدادي</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- الخطوة الثانية: إدخال كود الاشتراك -->
+        <div id="login-step-2" style="display: none;">
+            <h2>أدخل كود الاشتراك 🔐</h2>
+            <div class="selected-grade-badge" id="selected-grade-badge">
+                <span>🎓</span> <span id="selected-grade-text">الصف المحدد</span>
+            </div>
+            <p>هذا الكود سيتم ربطه وقفله على هذه المرحلة فقط:</p>
+            <input type="text" id="student-code-input" placeholder="🔐 أدخل الكود هنا (مثال: Mo_4321)..." style="text-align: center; font-size: 1.1rem; margin-bottom: 15px;">
+            <button class="btn btn-login" onclick="checkStudentStep1()">🚀 تفعيل وفتح المنصة الآن</button>
+            <button class="btn-change-grade" onclick="backToStep1()">↩️ تغيير الصف الدراسي</button>
+        </div>
     </div>
 </div>
 
@@ -378,10 +408,10 @@
 <div id="security-modal">
     <div class="warning-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" style="width: 60px; height: 60px; margin-bottom: 15px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        <h3>⚠️ تعليمات أمنية هامة!</h3>
-        <p><strong>احذر:</strong> مشاركة هذا الكود مع أي شخص آخر أو تشغيله على أكثر من جهاز قد يعرض حسابك ومنصتك للغلق النهائي فوراً والتحقيق القانوني.</p>
+        <h3>⚠️ تعليمات أمنية وحماية الاشتراك!</h3>
+        <p><strong>احذر:</strong> مشاركة هذا الكود مع أي شخص آخر أو تشغيله على أكثر من جهاز ستتسبب في <strong>ربطه وقفله على هذه المرحلة نهائياً</strong> أو <strong>إغلاق حسابك ومنصتك بشكل دائم</strong>.</p>
         <div class="warning-btns">
-            <button class="btn-agree" onclick="acceptSecurityWarning()">✅ أوافق على الشروط</button>
+            <button class="btn-agree" onclick="acceptSecurityWarning()">✅ أوافق وأفهم الشروط</button>
         </div>
     </div>
 </div>
@@ -402,7 +432,7 @@
             <button class="btn btn-login-trigger" id="header-login-btn" onclick="openLoginModal()">
                 🔐 إدخال كود الاشتراك
             </button>
-            <button class="btn" id="header-logout-btn" onclick="logoutStudent()" style="display: none; background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: 1px solid #ef4444; padding: 10px 14px;" title="تسجيل الخروج وتغيير الكود">
+            <button class="btn" id="header-logout-btn" onclick="logoutStudent()" style="display: none; background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; border: 1px solid #ef4444; padding: 10px 15px;" title="تسجيل الخروج وتغيير الكود">
                 🚪 خروج
             </button>
         </div>
@@ -421,7 +451,7 @@
 
         <div class="motivation-container">
             <h2>👋 أهلاً بكم في قلعة "المؤسس" للتميز والإبداع!</h2>
-            <p>تذكر دائماً التدريب يصنع الامتياز.. اختر صفك الدراسي ثم تنقل بين الترم الأول والثاني وابدأ طريق التفوق! 🚀🏆</p>
+            <p>تذكر دائما التدريب يصنع الامتياز.. استمتع بالدرس الأول مجاناً في كل مرحلة، وابدأ طريق التفوق! 🚀🏆</p>
         </div>
 
         <div id="grades-view" class="grid"></div>
@@ -435,21 +465,9 @@
                 </button>
             </div>
 
-            <!-- مبدل الترم الأول والثاني -->
-            <div class="term-tabs">
-                <button class="term-btn active" id="term-1" onclick="selectTerm('1')">
-                    <span>📘 الترم الأول</span>
-                    <span class="term-count-pill" id="term-1-count">0</span>
-                </button>
-                <button class="term-btn" id="term-2" onclick="selectTerm('2')">
-                    <span>📗 الترم الثاني</span>
-                    <span class="term-count-pill" id="term-2-count">0</span>
-                </button>
-            </div>
-
             <div class="progress-section">
                 <div class="progress-info">
-                    <span id="progress-label">📊 مؤشر مستوى إنجازك ومذاكرتك للترم الأول:</span>
+                    <span>📊 مؤشر مستوى إنجازك ومذاكرتك لهذا الصف:</span>
                     <span id="progress-percent-text">0%</span>
                 </div>
                 <div class="progress-bar-bg">
@@ -460,8 +478,7 @@
             <div class="controls-container">
                 <div class="search-box-wrapper">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="search-input" placeholder="ابحث عن عنوان الدرس بسرعة هنا..." oninput="onSearchInput()">
-                    <button type="button" id="clear-search-btn" class="clear-search-btn" onclick="clearSearch()">مسح ✕</button>
+                    <input type="text" id="search-input" placeholder="ابحث عن عنوان الدرس بسرعة هنا..." oninput="renderLessons()">
                 </div>
                 <div class="filter-tabs">
                     <button class="filter-btn active" id="filter-all" onclick="filterByBranch('all')">كل الفروع</button>
@@ -495,21 +512,22 @@
 </button>
 
 <script>
-    const BUILTIN_LESSONS = [];
+    // -----------------------------------------------------------
+    // إعدادات المنصة الأساسية 
+    // -----------------------------------------------------------
+    const BUILTIN_LESSONS = []; 
     const BUILTIN_GRADES = [];
-
-    // كود المعاينة الخاص بالمعلم لفتح جميع الصفوف والأترام مباشرة
-    const MASTER_PREVIEW_CODE = 'AG_MASTER_2026';
 
     let lessons = JSON.parse(localStorage.getItem('math_lessons')) || (BUILTIN_LESSONS.length > 0 ? BUILTIN_LESSONS : []);
     let completedLessons = JSON.parse(localStorage.getItem('math_completed_lessons')) || [];
-    let openedExams = JSON.parse(localStorage.getItem('math_opened_exams')) || [];
-    let examScores = JSON.parse(localStorage.getItem('math_exam_scores')) || {};
+    let openedExams = JSON.parse(localStorage.getItem('math_opened_exams')) || []; 
     let selectedGradeId = null;
     let currentBranchFilter = 'all';
-    let selectedTerm = localStorage.getItem('math_term') === '2' ? '2' : '1';
     let isLoggedIn = false;
-    let isMasterMode = false;
+    let userBoundGrade = localStorage.getItem('user_grade') || null;
+
+    let selectedModalGradeId = null;
+    let selectedModalGradeTitle = '';
 
     let defaultGradesConfig = [
         { id: "6", title: "الصف السادس الابتدائي", desc: "تأسيس هندسي وحسابي متين وبداية طريق الأذكياء", img: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80", colorClass: "border-yellow" },
@@ -522,46 +540,26 @@
 
     window.tempStudentData = null;
 
-    function normalizeTerm(lesson) {
-        return String(lesson.term || '1') === '2' ? '2' : '1';
-    }
-
-    function getLessonKey(gradeId, term, title) {
-        return `${gradeId}_T${term}_${title}`;
-    }
-
     async function loadPlatformData() {
         try {
-            const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+            const response = await fetch('data.json');
             if (response.ok) {
                 const data = await response.json();
-                if (Array.isArray(data.gradesConfig) && data.gradesConfig.length > 0) {
-                    gradesConfig = gradesConfig.map(def => {
-                        const remote = data.gradesConfig.find(g => g.id === def.id);
-                        return remote ? { ...def, ...remote } : def;
-                    });
-                    localStorage.setItem('math_grades_config', JSON.stringify(gradesConfig));
-                    renderGradeCards();
-                }
-                if (Array.isArray(data.lessons)) {
+                if (data.lessons) {
                     lessons = data.lessons;
                     localStorage.setItem('math_lessons', JSON.stringify(lessons));
-                    if (selectedGradeId) {
-                        updateTermCounts();
-                        renderLessons();
-                    }
+                    if(selectedGradeId) renderLessons();
                 }
             }
-        } catch (e) {
+        } catch(e) {
             console.log("يتم استخدام البيانات المحفوظة حالياً.");
         }
     }
 
-    function openVideoModal(videoUrl, lessonTitle = 'مشاهدة الدرس') {
+    function openVideoModal(videoUrl) {
         const videoId = getYoutubeId(videoUrl);
         if (videoId) {
             const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
-            document.getElementById('video-popup-title').innerText = lessonTitle;
             document.getElementById('popup-youtube-iframe').src = embedUrl;
             document.getElementById('video-popup-overlay').style.display = 'flex';
             document.getElementById('floating-close-video-btn').style.display = 'flex';
@@ -575,137 +573,196 @@
         document.getElementById('popup-youtube-iframe').src = "";
         document.getElementById('video-popup-overlay').style.display = 'none';
         document.getElementById('floating-close-video-btn').style.display = 'none';
-        if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen();
-        }
-        if (!fromPopState && window.history.state && window.history.state.popup === "video") {
-            window.history.back();
-        }
+        if (document.fullscreenElement) { if (document.exitFullscreen) { document.exitFullscreen(); } }
+        if (!fromPopState && window.history.state && window.history.state.popup === "video") { window.history.back(); }
     }
 
-    window.addEventListener("popstate", function() {
+    window.addEventListener("popstate", function(event) {
         const overlay = document.getElementById('video-popup-overlay');
-        if (overlay && overlay.style.display === 'flex') {
-            closeVideoModal(true);
-        }
+        if (overlay && overlay.style.display === 'flex') { closeVideoModal(true); }
     });
 
     function toggleFullScreenVideo() {
         const container = document.getElementById('video-popup-container');
         if (!document.fullscreenElement) {
-            if (container.requestFullscreen) container.requestFullscreen();
-            else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
-            else if (container.msRequestFullscreen) container.msRequestFullscreen();
+            if (container.requestFullscreen) { container.requestFullscreen(); }
+            else if (container.webkitRequestFullscreen) { container.webkitRequestFullscreen(); } 
+            else if (container.msRequestFullscreen) { container.msRequestFullscreen(); } 
         } else {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            else if (document.msExitFullscreen) document.msExitFullscreen();
+            if (document.exitFullscreen) { document.exitFullscreen(); }
+            else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
+            else if (document.msExitFullscreen) { document.msExitFullscreen(); }
         }
     }
 
-    function openLoginModal() { document.getElementById('login-overlay').style.display = 'flex'; }
+    function openLoginModal() { 
+        backToStep1();
+        document.getElementById('student-code-input').value = '';
+        document.getElementById('login-overlay').style.display = 'flex'; 
+    }
+    
     function closeLoginModal() { document.getElementById('login-overlay').style.display = 'none'; }
+
+    function selectLoginGrade(gradeId, gradeTitle) {
+        selectedModalGradeId = gradeId;
+        selectedModalGradeTitle = gradeTitle;
+        document.getElementById('selected-grade-text').innerText = gradeTitle;
+        document.getElementById('login-step-1').style.display = 'none';
+        document.getElementById('login-step-2').style.display = 'block';
+    }
+
+    function backToStep1() {
+        selectedModalGradeId = null;
+        selectedModalGradeTitle = '';
+        document.getElementById('login-step-2').style.display = 'none';
+        document.getElementById('login-step-1').style.display = 'block';
+    }
+
+    function checkStudentStep1() {
+        const code = document.getElementById('student-code-input').value.trim();
+        if(!code) { alert("برجاء إدخال كود الاشتراك الخاص بك! 🔑"); return; }
+        if(!selectedModalGradeId) { alert("برجاء تحديد الصف الدراسي أولاً! 🎓"); backToStep1(); return; }
+
+        window.tempStudentData = {
+            code: code,
+            gradeId: selectedModalGradeId,
+            gradeTitle: selectedModalGradeTitle
+        };
+
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('security-modal').style.display = 'flex';
+    }
+
+    async function acceptSecurityWarning() {
+        if (!window.tempStudentData) return;
+        const temp = window.tempStudentData;
+
+        try {
+            const response = await fetch('data.json');
+            if(!response.ok) throw new Error("الملف غير موجود");
+            const data = await response.json();
+
+            if (data.allowedCodes && data.allowedCodes[temp.code]) {
+                const student = data.allowedCodes[temp.code];
+                if (student.status === 'active') {
+                    // التحقق من ربط المرحلة
+                    let assignedGrade = student.grade || localStorage.getItem('code_grade_' + temp.code);
+
+                    if (assignedGrade && assignedGrade !== temp.gradeId) {
+                        let assignedGradeObj = gradesConfig.find(g => g.id === assignedGrade);
+                        let assignedTitle = assignedGradeObj ? assignedGradeObj.title : assignedGrade;
+                        document.getElementById('security-modal').style.display = 'none';
+                        alert(`🛑 عذراً يا بطل! هذا الكود مخصص لـ (${assignedTitle}) فقط، ولا يمكن استخدامه لدخول دروس مرحلة أخرى.`);
+                        openLoginModal();
+                        return;
+                    }
+
+                    // حفظ قفل المرحلة للكود
+                    if (!assignedGrade) {
+                        localStorage.setItem('code_grade_' + temp.code, temp.gradeId);
+                    }
+
+                    localStorage.setItem('warning_cleared_' + temp.code, 'true');
+                    localStorage.setItem('user_grade', temp.gradeId);
+
+                    document.getElementById('security-modal').style.display = 'none';
+                    proceedToPlatform(temp.code, data.lessons, student.name, temp.gradeId);
+                } else {
+                    document.getElementById('security-modal').style.display = 'none';
+                    alert("🔴 هذا الاشتراك معطل أو منتهي! برجاء التواصل مع مستر أحمد جابر.");
+                }
+            } else {
+                document.getElementById('security-modal').style.display = 'none';
+                alert("❌ كود الاشتراك غير صحيح! تأكد من كتابته بشكل سليم.");
+                openLoginModal();
+            }
+        } catch(e) {
+            document.getElementById('security-modal').style.display = 'none';
+            alert("⚠️ تعذر التحقق من الكود حالياً. تأكد من وجود ملف data.json");
+        }
+    }
 
     async function checkStudent(forcedCode = null, isAutoLoad = false) {
         const code = forcedCode ? forcedCode : document.getElementById('student-code-input').value.trim();
-        if (!code) {
-            if (!isAutoLoad) alert("برجاء إدخال كود الاشتراك الخاص بك! 🔑");
-            return;
-        }
-
-        // تفعيل كود الماستر الخاص بالمعلم مباشرة لجميع الصفوف والأترام
-        if (code === MASTER_PREVIEW_CODE) {
-            proceedToPlatform(code, null, 'مستر أحمد جابر', true);
-            return;
-        }
+        if(!code) return;
 
         try {
-            const response = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
-            if (!response.ok) throw new Error("الملف غير موجود");
+            const response = await fetch('data.json');
+            if(!response.ok) throw new Error("الملف غير موجود");
             const data = await response.json();
 
             if (data.allowedCodes && data.allowedCodes[code]) {
                 const student = data.allowedCodes[code];
                 if (student.status === 'active') {
-                    const isWarningCleared = localStorage.getItem('warning_cleared_' + code);
-                    if (isWarningCleared || isAutoLoad) {
-                        proceedToPlatform(code, data.lessons, student.name, false);
-                    } else {
-                        window.tempStudentData = { code: code, lessons: data.lessons, name: student.name };
-                        document.getElementById('login-overlay').style.display = 'none';
-                        document.getElementById('security-modal').style.display = 'flex';
-                    }
+                    let assignedGrade = student.grade || localStorage.getItem('code_grade_' + code) || localStorage.getItem('user_grade');
+                    proceedToPlatform(code, data.lessons, student.name, assignedGrade);
                 } else {
-                    if (isAutoLoad) localStorage.removeItem('user_code');
-                    if (!isAutoLoad) alert("🔴 هذا الاشتراك معطل أو منتهي! برجاء التواصل مع مستر أحمد جابر.");
+                    if(isAutoLoad) localStorage.removeItem('user_code');
                 }
             } else {
-                if (isAutoLoad) localStorage.removeItem('user_code');
-                if (!isAutoLoad) alert("❌ كود الاشتراك غير صحيح! تأكد من كتابته بشكل سليم.");
+                if(isAutoLoad) localStorage.removeItem('user_code');
             }
-        } catch (e) {
-            if (!isAutoLoad) alert("⚠️ تعذر التحقق من الكود حالياً. تأكد من وجود ملف data.json");
+        } catch(e) {
+            console.log("تعذر التحقق التلقائي من الكود.");
         }
     }
 
-    function acceptSecurityWarning() {
-        if (window.tempStudentData) {
-            const s = window.tempStudentData;
-            localStorage.setItem('warning_cleared_' + s.code, 'true');
-            document.getElementById('security-modal').style.display = 'none';
-            proceedToPlatform(s.code, s.lessons, s.name, false);
-        }
-    }
-
-    function proceedToPlatform(code, dataLessons, studentName, masterAccess = false) {
+    function proceedToPlatform(code, dataLessons, studentName, boundGrade) {
         isLoggedIn = true;
-        isMasterMode = Boolean(masterAccess);
+        userBoundGrade = boundGrade || localStorage.getItem('user_grade');
         localStorage.setItem('user_code', code);
-        if (Array.isArray(dataLessons)) {
-            lessons = dataLessons;
-            localStorage.setItem('math_lessons', JSON.stringify(lessons));
-        }
+        if (userBoundGrade) localStorage.setItem('user_grade', userBoundGrade);
+
+        if(dataLessons) { lessons = dataLessons; localStorage.setItem('math_lessons', JSON.stringify(lessons)); }
         closeLoginModal();
         
         const headerBtn = document.getElementById('header-login-btn');
-        if (isMasterMode) {
-            headerBtn.innerText = '🛠️ معاينة الماستر';
-            headerBtn.style.background = 'linear-gradient(135deg, #f59e0b, #ea580c)';
-            headerBtn.style.borderColor = '#f59e0b';
-            headerBtn.onclick = () => alert('وضع معاينة الماستر مفعل: يمكنك فتح جميع الصفوف والترم الأول والثاني بحرية.');
-            document.getElementById('wm-container').innerHTML = "";
-        } else {
-            headerBtn.innerText = `👤 المشترك: ${studentName.split(' ')[0]}`;
-            headerBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-            headerBtn.style.borderColor = '#10b981';
-            headerBtn.onclick = () => alert(`أهلاً بك يا بطل (${studentName}). حسابك نشط وتستمتع بجميع دروس الترم الأول والثاني! 🚀`);
-            initWatermark(studentName, code);
-        }
+        headerBtn.innerText = `👤 المشترك: ${studentName.split(' ')[0]}`;
+        headerBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        headerBtn.style.borderColor = '#10b981';
+        
+        let boundGradeObj = gradesConfig.find(g => g.id === userBoundGrade);
+        let boundGradeTitle = boundGradeObj ? boundGradeObj.title : '';
 
+        headerBtn.onclick = () => alert(`أهلاً بك يا بطل (${studentName}). حسابك نشط ومخصص لـ (${boundGradeTitle || 'مرحلتك'})! 🚀`);
+
+        // إظهار زر تسجيل الخروج
         document.getElementById('header-logout-btn').style.display = 'flex';
-        if (selectedGradeId) {
-            updateTermCounts();
+
+        initWatermark(studentName, code);
+
+        // فتح دروس المرحلة المحددة تلقائياً
+        if (userBoundGrade) {
+            if (!boundGradeTitle && boundGradeObj) boundGradeTitle = boundGradeObj.title;
+            viewGrade(userBoundGrade, boundGradeTitle || 'صفك الدراسي');
+        } else {
             renderLessons();
         }
     }
 
+    // دالة تسجيل الخروج الجديدة لإزالة بيانات الطالب
     function logoutStudent() {
-        if (confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟ سيتم قفل الدروس الحصرية وتطلب كوداً جديداً.")) {
+        if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟ سيتم إغلاق الدروس الحصرية وتطلب كوداً جديداً.")) {
             localStorage.removeItem('user_code');
+            localStorage.removeItem('user_grade');
             isLoggedIn = false;
-            isMasterMode = false;
+            userBoundGrade = null;
             
+            // إعادة زر تسجيل الدخول لشكله الأصلي
             const headerBtn = document.getElementById('header-login-btn');
             headerBtn.innerText = '🔐 إدخال كود الاشتراك';
             headerBtn.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
             headerBtn.style.borderColor = '#f59e0b';
             headerBtn.onclick = openLoginModal;
             
+            // إخفاء زر الخروج وإزالة العلامة المائية
             document.getElementById('header-logout-btn').style.display = 'none';
             document.getElementById('wm-container').innerHTML = "";
             document.getElementById('student-code-input').value = "";
             
-            if (selectedGradeId) renderLessons();
+            showGradesHome();
+            renderGradeCards();
+            renderLessons();
         }
     }
 
@@ -729,50 +786,34 @@
         const view = document.getElementById('grades-view');
         view.innerHTML = "";
         gradesConfig.forEach(g => {
-            const safeTitle = (g.title || '').replace(/'/g, "\\'");
             view.innerHTML += `
-                <div class="grade-card ${g.colorClass || ''}" onclick="viewGrade('${g.id}', '${safeTitle}')">
+                <div class="grade-card ${g.colorClass}" onclick="handleGradeCardClick('${g.id}', '${g.title}')">
                     <div class="grade-img-wrapper"><img class="grade-img" src="${g.img}" alt="${g.title}"></div>
                     <div class="grade-content"><h3>${g.title}</h3><p>${g.desc}</p></div>
                 </div>`;
         });
     }
 
-    function updateTermCounts() {
-        if (!selectedGradeId) return;
-        const t1Count = lessons.filter(l => l.grade === selectedGradeId && normalizeTerm(l) === '1').length;
-        const t2Count = lessons.filter(l => l.grade === selectedGradeId && normalizeTerm(l) === '2').length;
-        document.getElementById('term-1-count').innerText = `${t1Count} درس`;
-        document.getElementById('term-2-count').innerText = `${t2Count} درس`;
+    function handleGradeCardClick(gradeId, gradeTitle) {
+        if (isLoggedIn && userBoundGrade && userBoundGrade !== gradeId) {
+            let boundObj = gradesConfig.find(g => g.id === userBoundGrade);
+            let boundTitle = boundObj ? boundObj.title : userBoundGrade;
+            alert(`🔒 عذراً يا بطل! اشتراكك مخصص لـ (${boundTitle}) فقط، ولا يمكنك دخول هذا الصف.`);
+            return;
+        }
+        viewGrade(gradeId, gradeTitle);
     }
 
     function viewGrade(gradeId, gradeTitle) {
         selectedGradeId = gradeId;
         currentBranchFilter = 'all';
         document.getElementById('search-input').value = '';
-        document.getElementById('clear-search-btn').style.display = 'none';
         document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
         document.getElementById('filter-all').classList.add('active');
         document.getElementById('current-grade-title').innerText = gradeTitle;
         document.getElementById('grades-view').style.display = 'none';
         document.getElementById('lessons-view').style.display = 'block';
         document.getElementById('floating-back-btn').style.display = 'flex';
-        updateTermUI();
-        updateTermCounts();
-        renderLessons();
-    }
-
-    function updateTermUI() {
-        document.getElementById('term-1').classList.toggle('active', selectedTerm === '1');
-        document.getElementById('term-2').classList.toggle('active', selectedTerm === '2');
-        const termName = selectedTerm === '2' ? 'الترم الثاني' : 'الترم الأول';
-        document.getElementById('progress-label').innerText = `📊 مؤشر مستوى إنجازك ومذاكرتك (${termName}):`;
-    }
-
-    function selectTerm(t) {
-        selectedTerm = t === '2' ? '2' : '1';
-        localStorage.setItem('math_term', selectedTerm);
-        updateTermUI();
         renderLessons();
     }
 
@@ -783,26 +824,14 @@
         document.getElementById('floating-back-btn').style.display = 'none';
     }
 
-    function onSearchInput() {
-        const val = document.getElementById('search-input').value;
-        document.getElementById('clear-search-btn').style.display = val.trim() ? 'inline-block' : 'none';
-        renderLessons();
-    }
-
-    function clearSearch() {
-        document.getElementById('search-input').value = '';
-        document.getElementById('clear-search-btn').style.display = 'none';
-        renderLessons();
-    }
-
     function filterByBranch(branch) {
         currentBranchFilter = branch;
         document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-        if (branch === 'all') document.getElementById('filter-all').classList.add('active');
-        if (branch === 'جبر') document.getElementById('filter-jabr').classList.add('active');
-        if (branch === 'هندسة') document.getElementById('filter-handasa').classList.add('active');
-        if (branch === 'إحصاء') document.getElementById('filter-ehsa').classList.add('active');
-        if (branch === 'مراجعات') document.getElementById('filter-moragaat').classList.add('active');
+        if(branch === 'all') document.getElementById('filter-all').classList.add('active');
+        if(branch === 'جبر') document.getElementById('filter-jabr').classList.add('active');
+        if(branch === 'هندسة') document.getElementById('filter-handasa').classList.add('active');
+        if(branch === 'إحصاء') document.getElementById('filter-ehsa').classList.add('active');
+        if(branch === 'مراجعات') document.getElementById('filter-moragaat').classList.add('active');
         renderLessons();
     }
 
@@ -817,27 +846,12 @@
 
     function toggleLessonProgress(lessonKey) {
         const index = completedLessons.indexOf(lessonKey);
-        if (index === -1) completedLessons.push(lessonKey);
-        else completedLessons.splice(index, 1);
+        if(index === -1) { completedLessons.push(lessonKey); } else { completedLessons.splice(index, 1); }
         localStorage.setItem('math_completed_lessons', JSON.stringify(completedLessons));
         renderLessons();
     }
 
-    window.addEventListener('message', function(event) {
-        if (event.origin !== window.location.origin) return;
-        const data = event.data;
-        if (data && data.type === 'exam_result' && selectedGradeId) {
-            const termLessons = lessons.filter(l => l.grade === selectedGradeId && normalizeTerm(l) === selectedTerm);
-            const matched = termLessons.find(l => l.url_exam && data.exam && data.exam.endsWith(l.url_exam.replace(/^\.\//, '')));
-            if (matched) {
-                const key = getLessonKey(selectedGradeId, selectedTerm, matched.title);
-                examScores[key] = { score: data.score, total: data.total };
-                localStorage.setItem('math_exam_scores', JSON.stringify(examScores));
-                renderLessons();
-            }
-        }
-    });
-
+    // 🌟 إضافة أيقونات المذكرة والمقالي لـ 6 أزرار كاملة
     const icons = {
         expl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`,
         notes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
@@ -848,40 +862,35 @@
     };
 
     function renderLessons() {
-        const grid = document.getElementById('lessons-grid');
-        grid.innerHTML = "";
+        const grid = document.getElementById('lessons-grid'); grid.innerHTML = "";
         if (!selectedGradeId) return;
-
         const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-        const termLessons = lessons.filter(l => l.grade === selectedGradeId && normalizeTerm(l) === selectedTerm);
-
-        const preparedLessons = termLessons.map((l, index) => {
-            const lessonKey = getLessonKey(selectedGradeId, selectedTerm, l.title);
+        
+        const allGradeLessons = lessons.filter(l => l.grade === selectedGradeId);
+        
+        // تم إلغاء التسلسل نهائياً بجعل isLockedSeq دائماً false
+        const lessonsWithLockStatus = allGradeLessons.map((l, index) => {
+            const lessonKey = `${selectedGradeId}_${l.title}`;
             const isCompleted = completedLessons.includes(lessonKey);
             const isFree = (index === 0);
-            const scoreObj = examScores[lessonKey];
-            return { ...l, lessonKey, isCompleted, isFree, scoreObj };
+            const isLockedSeq = false; 
+            
+            return { ...l, lessonKey, isCompleted, isFree, isLockedSeq };
         });
 
-        const completedCount = preparedLessons.filter(l => l.isCompleted).length;
-        const progressPercent = preparedLessons.length ? Math.round((completedCount / preparedLessons.length) * 100) : 0;
-        document.getElementById('progress-percent-text').innerText = `${progressPercent}% (${completedCount}/${preparedLessons.length})`;
+        const completedGradeLessons = lessonsWithLockStatus.filter(l => l.isCompleted);
+        const progressPercent = lessonsWithLockStatus.length ? Math.round((completedGradeLessons.length / lessonsWithLockStatus.length) * 100) : 0;
+        document.getElementById('progress-percent-text').innerText = progressPercent + "%";
         document.getElementById('progress-bar-fill').style.width = progressPercent + "%";
 
-        const filteredLessons = preparedLessons.filter(l => {
+        const filteredLessons = lessonsWithLockStatus.filter(l => {
             const matchesBranch = (currentBranchFilter === 'all' || (l.branch || 'جبر') === currentBranchFilter);
             const matchesSearch = (!searchQuery || l.title.toLowerCase().includes(searchQuery));
             return matchesBranch && matchesSearch;
         });
 
-        if (termLessons.length === 0) {
-            const termLabel = selectedTerm === '2' ? 'الترم الثاني' : 'الترم الأول';
-            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 42px; color: var(--text-muted); font-weight:700;">⏳ لا توجد دروس مضافة لـ (${termLabel}) في هذا الصف حالياً.. ترقبوا التحديثات! 🚀</div>`;
-            return;
-        }
-
-        if (filteredLessons.length === 0) {
-            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted); font-weight:700;">🔍 لم يتم العثور على دروس مطابقة للبحث أو الفرع المحدد.</div>`;
+        if(filteredLessons.length === 0) {
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted); font-weight:700;">🔍 لم يتم العثور على دروس مطابقة حالياً.</div>`;
             return;
         }
 
@@ -896,15 +905,12 @@
             const ytId = getYoutubeId(urlExpl);
             const finalImgSrc = l.img ? l.img : (ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80');
             
-            let branchClass = 'bg-branch-jabr';
-            if (l.branch === 'هندسة') branchClass = 'bg-branch-handasa';
-            if (l.branch === 'إحصاء') branchClass = 'bg-branch-ehsa';
-            if (l.branch === 'مراجعات') branchClass = 'bg-branch-moragaat';
+            let branchClass = 'bg-branch-jabr'; 
+            if(l.branch === 'هندسة') branchClass = 'bg-branch-handasa'; 
+            if(l.branch === 'إحصاء') branchClass = 'bg-branch-ehsa';
+            if(l.branch === 'مراجعات') branchClass = 'bg-branch-moragaat';
 
             const safeLessonKey = l.lessonKey.replace(/'/g, "\\'");
-            const safeTitle = l.title.replace(/'/g, "\\'");
-            const scoreBadge = l.scoreObj ? `<span class="exam-score-tag">🏅 ${l.scoreObj.score}/${l.scoreObj.total}</span>` : '';
-            const durationBadge = l.duration ? `<span class="duration-tag">⏱️ ${l.duration}</span>` : '';
 
             if (!isLoggedIn && !l.isFree) {
                 grid.innerHTML += `
@@ -913,12 +919,9 @@
                             <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:20px; height:20px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
                             <span class="lock-text">🔐 حصري للمشتركين (اضغط لفتح المنصة)</span>
                         </div>
-                        <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}" alt="${l.title}"></div>
+                        <div class="card-img-wrapper"><img class="card-img" src="${finalImgSrc}"></div>
                         <div class="card-content">
-                            <div class="student-status-bar">
-                                <span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span>
-                                ${durationBadge}
-                            </div>
+                            <div class="student-status-bar"><span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span></div>
                             <h3 class="card-title">${l.title}</h3>
                             <div class="links-grid">
                                 <span class="link-btn btn-expl" style="opacity:0.5;">${icons.expl} فديو الشرح</span>
@@ -930,31 +933,32 @@
                             </div>
                         </div>
                     </div>`;
-            } else {
+            }
+            else {
+                // إتاحة زر الإنجاز مباشرة بدون أي شروط للامتحان التفاعلي
+                const showDoneBtn = true;
+
                 grid.innerHTML += `
                     <div class="card">
                         <div class="card-img-wrapper">
-                            <img class="card-img" src="${finalImgSrc}" alt="${l.title}">
+                            <img class="card-img" src="${finalImgSrc}">
                             ${l.isFree ? `<span style="position:absolute; top:12px; right:12px; background:#10b981; color:white; font-size:0.75rem; font-weight:800; padding:4px 12px; border-radius:50px; box-shadow:0 4px 10px rgba(0,0,0,0.3);">🎁 درس تجريبي مجاني</span>` : ''}
                         </div>
                         <div class="card-content">
                             <div class="student-status-bar">
-                                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                                    <span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span>
-                                    ${durationBadge}
-                                    ${scoreBadge}
-                                </div>
+                                <span class="branch-badge ${branchClass}">${l.branch || 'جبر'}</span>
+                                ${showDoneBtn ? `
                                 <button class="done-toggle-btn ${l.isCompleted ? 'completed' : ''}" onclick="toggleLessonProgress('${safeLessonKey}')">
                                     ${l.isCompleted ? '✅ تم الإنجاز' : '📖 تحديد كمنجز'}
-                                </button>
+                                </button>` : ''}
                             </div>
                             <h3 class="card-title">${l.title}</h3>
                             <div class="links-grid">
-                                ${urlExpl ? `<span onclick="openVideoModal('${urlExpl}', '${safeTitle} - شرح')" class="link-btn btn-expl">${icons.expl} فديو الشرح</span>` : ''}
-                                ${urlNotes ? `<a href="${urlNotes}" target="_blank" rel="noopener noreferrer" class="link-btn btn-notes">${icons.notes} ورق الشرح</a>` : ''}
-                                ${urlWork ? `<a href="${urlWork}" target="_blank" rel="noopener noreferrer" class="link-btn btn-work">${icons.work} ورق الواجب</a>` : ''}
-                                ${urlSol ? `<span onclick="openVideoModal('${urlSol}', '${safeTitle} - حل الواجب')" class="link-btn btn-sol">${icons.sol} حل الواجب</span>` : ''}
-                                ${urlEssay ? `<a href="${urlEssay}" target="_blank" rel="noopener noreferrer" class="link-btn btn-essay">${icons.essay} امتحان مقالي</a>` : ''}
+                                ${urlExpl ? `<span onclick="openVideoModal('${urlExpl}')" class="link-btn btn-expl">${icons.expl} فديو الشرح</span>` : ''}
+                                ${urlNotes ? `<a href="${urlNotes}" target="_blank" class="link-btn btn-notes">${icons.notes} ورق الشرح</a>` : ''}
+                                ${urlWork ? `<a href="${urlWork}" target="_blank" class="link-btn btn-work">${icons.work} ورق الواجب</a>` : ''}
+                                ${urlSol ? `<span onclick="openVideoModal('${urlSol}')" class="link-btn btn-sol">${icons.sol} حل الواجب</span>` : ''}
+                                ${urlEssay ? `<a href="${urlEssay}" target="_blank" class="link-btn btn-essay">${icons.essay} امتحان مقالي</a>` : ''}
                                 ${urlExam ? `<span onclick="handleExamClick('${safeLessonKey}', '${urlExam}')" class="link-btn btn-exam">${icons.exam} امتحان تفاعلى</span>` : ''}
                             </div>
                         </div>
@@ -963,23 +967,11 @@
         });
     }
 
-    function toggleTheme() {
-        document.body.classList.toggle('dark-mode');
-        localStorage.setItem('math_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-        updateThemeUI();
-    }
-
+    function toggleTheme() { document.body.classList.toggle('dark-mode'); localStorage.setItem('math_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); updateThemeUI(); }
     function updateThemeUI() {
-        const isDark = document.body.classList.contains('dark-mode');
-        const icon = document.getElementById('theme-icon');
-        const text = document.getElementById('theme-text');
-        if (isDark) {
-            icon.innerHTML = `<path d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M1 12h1M22 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" fill="none" stroke="currentColor" stroke-width="2.5"></path>`;
-            text.innerText = "الوضع المضيء";
-        } else {
-            icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2.5"></path>`;
-            text.innerText = "الوضع الليلي";
-        }
+        const isDark = document.body.classList.contains('dark-mode'); const icon = document.getElementById('theme-icon'); const text = document.getElementById('theme-text');
+        if(isDark) { icon.innerHTML = `<path d="M12 3v1M12 20v1M4.22 4.22l.7.7M18.36 18.36l.7.7M1 12h1M22 12h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" fill="none" stroke="currentColor" stroke-width="2.5"></path>`; text.innerText = "الوضع المضيء"; } 
+        else { icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2.5"></path>`; text.innerText = "الوضع الليلي"; }
     }
 
     let deferredPrompt;
@@ -990,7 +982,7 @@
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
         if (!isInstalled && !isStandalone) {
             const installBtn = document.getElementById('custom-install-btn');
-            if (installBtn) installBtn.style.display = 'flex';
+            if (installBtn) { installBtn.style.display = 'flex'; }
         }
     });
 
@@ -998,7 +990,7 @@
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
+            if (choiceResult.outcome === 'accepted') { 
                 localStorage.setItem('pwa_installed', 'true');
                 document.getElementById('custom-install-btn').style.display = 'none';
             }
@@ -1006,7 +998,7 @@
         });
     }
 
-    window.addEventListener('appinstalled', () => {
+    window.addEventListener('appinstalled', (evt) => {
         localStorage.setItem('pwa_installed', 'true');
         document.getElementById('custom-install-btn').style.display = 'none';
     });
@@ -1014,30 +1006,26 @@
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js')
-                .then(() => console.log('Service Worker Registered Successfully'))
-                .catch(() => console.log('Service Worker Failed'));
+                .then(reg => console.log('Service Worker Registered Successfully'))
+                .catch(err => console.log('Service Worker Failed', err));
         });
     }
 
-    window.onload = async function() {
-        if (localStorage.getItem('math_theme') === 'dark') {
-            document.body.classList.add('dark-mode');
-        }
-        updateThemeUI();
+    window.onload = async function() { 
+        if(localStorage.getItem('math_theme') === 'dark') { document.body.classList.add('dark-mode'); } 
+        updateThemeUI(); 
         renderGradeCards();
 
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
         if (isStandalone || localStorage.getItem('pwa_installed') === 'true') {
             const installBtn = document.getElementById('custom-install-btn');
-            if (installBtn) installBtn.style.display = 'none';
+            if(installBtn) installBtn.style.display = 'none';
         }
 
         await loadPlatformData();
 
         const savedCode = localStorage.getItem('user_code');
-        if (savedCode) {
-            await checkStudent(savedCode, true);
-        }
+        if(savedCode) { await checkStudent(savedCode, true); }
     };
 </script>
 </body>
