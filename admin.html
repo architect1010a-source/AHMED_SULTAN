@@ -114,6 +114,8 @@
         <h2>لوحة إدارة المؤسس السحابية</h2>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.6;">اللوحة مرتبطة الآن بسيرفرات GitHub مباشرة.<br>الرجاء إدخال مفتاح الـ Token الآمن الخاص بك.</p>
         <input type="password" id="admin-pass-input" placeholder="🔑 أدخل مفتاح GitHub Token هنا..." style="text-align: center; margin-bottom: 20px; font-family: monospace;">
+        <div style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:12px 14px; border-radius:12px; font-size:0.85rem; font-weight:700; line-height:1.7; margin-bottom:15px; text-align:right;">⚠️ لا تدخل من جهاز عام أو جهاز لا تملكه (كافيه، مدرسة، جهاز صديق). الـ Token يعطي صلاحية كاملة على الموقع. بعد الانتهاء اضغط «تسجيل الخروج».</div>
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:15px; justify-content:center;"><input type="checkbox" id="remember-token" style="width:auto;"> تذكرني على هذا الجهاز (جهازي الشخصي فقط)</label>
         <button id="login-btn" class="btn btn-primary" onclick="verifyAdminAccess()">دخول اللوحة الآمنة</button>
     </div>
 
@@ -142,6 +144,10 @@
                     <option value="2_prep">الصف الثاني الاعدادي</option>
                     <option value="3_prep">الصف الثالث الاعدادي</option>
                 </select>
+                <select id="lesson-term">
+                    <option value="1">الترم الأول</option>
+                    <option value="2">الترم الثاني</option>
+                </select>
                 <select id="lesson-branch">
                     <option value="جبر">فرع الجبر</option>
                     <option value="هندسة">فرع الهندسة</option>
@@ -150,6 +156,7 @@
                 </select>
                 <input type="text" id="title" placeholder="📚 عنوان الدرس الجديد..." onchange="markUnsaved()">
                 <input type="text" id="img" placeholder="🖼️ اتركها فارغة لغلاف اليوتيوب تلقائياً..." onchange="markUnsaved()">
+                <input type="text" id="duration" placeholder="⏱️ مدة الدرس (مثال: 25 دقيقة)" onchange="markUnsaved()">
             </div>
             
             <div class="input-group" style="margin-top: -10px;">
@@ -234,7 +241,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                     <div style="display:flex; align-items:center; gap:10px;">
                         <h3 class="preview-title" style="font-size: 1.1rem; margin: 0;">📊 قائمة الطلاب الحاليين والتحكم بالاشتراك:</h3>
-                        <!-- زر السهم لطي وتوسيع الجدول -->
+                        <!-- زر السهم لطي وتوسيع القائمة -->
                         <button type="button" class="toggle-btn" onclick="toggleStudentsTable()" title="طي أو إظهار القائمة">
                             <span id="students-arrow" class="toggle-arrow">▼</span>
                             <span id="students-btn-text">طي القائمة</span>
@@ -247,6 +254,7 @@
                     <table id="admin-students-table">
                         <thead>
                             <tr>
+                                <th style="width: 40px; text-align: center;">#</th>
                                 <th>اسم الطالب</th>
                                 <th>الكود الخاص به</th>
                                 <th>الحالة</th>
@@ -272,6 +280,11 @@
                     <option value="2_prep">الصف الثاني الاعدادي</option>
                     <option value="3_prep">الصف الثالث الاعدادي</option>
                 </select>
+                <select id="filter-term" onchange="refreshAdminTable()" style="width: auto; flex: 1; padding: 8px 12px;">
+                    <option value="all">جميع الأترام</option>
+                    <option value="1">الترم الأول</option>
+                    <option value="2">الترم الثاني</option>
+                </select>
                 <select id="filter-branch" onchange="refreshAdminTable()" style="width: auto; flex: 1; padding: 8px 12px;">
                     <option value="all">جميع الفروع</option>
                     <option value="جبر">فرع الجبر</option>
@@ -286,6 +299,7 @@
                     <tr>
                         <th style="width: 50px; text-align: center;">تحديد</th>
                         <th>المرحلة</th>
+                        <th>الترم</th>
                         <th>الفرع</th>
                         <th>عنوان الدرس</th>
                         <th style="text-align: center;">الترتيب</th>
@@ -472,7 +486,7 @@
         const success = await fetchGitHubData();
         
         if(success) {
-            localStorage.setItem('admin_github_token', GITHUB_TOKEN);
+            if (document.getElementById('remember-token').checked) { localStorage.setItem('admin_github_token', GITHUB_TOKEN); } else { localStorage.removeItem('admin_github_token'); }
             document.getElementById("login-screen").style.display = "none";
             document.getElementById("admin-workspace").style.display = "block";
             loadGradeToConfigForm();
@@ -493,6 +507,7 @@
         const savedToken = localStorage.getItem('admin_github_token');
         if(savedToken) {
             document.getElementById("admin-pass-input").value = savedToken;
+            document.getElementById('remember-token').checked = true;
         }
     };
 
@@ -533,22 +548,25 @@
         updateLessonSearchDatalist();
 
         const filterGrade = document.getElementById('filter-grade') ? document.getElementById('filter-grade').value : 'all';
+        const filterTerm = document.getElementById('filter-term') ? document.getElementById('filter-term').value : 'all';
         const filterBranch = document.getElementById('filter-branch') ? document.getElementById('filter-branch').value : 'all';
 
         const filteredLessons = lessons.map((l, originalIdx) => ({ l, originalIdx })).filter(item => {
             const matchGrade = (filterGrade === 'all' || item.l.grade === filterGrade);
+            const matchTerm = (filterTerm === 'all' || (item.l.term || "1") == filterTerm);
             const matchBranch = (filterBranch === 'all' || item.l.branch === filterBranch);
-            return matchGrade && matchBranch;
+            return matchGrade && matchTerm && matchBranch;
         });
 
         if(filteredLessons.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">لا توجد دروس مطابقة حالياً.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد دروس مطابقة حالياً.</td></tr>`;
             return;
         }
 
         filteredLessons.forEach((item) => {
             const l = item.l;
             const idx = item.originalIdx;
+            const termText = (l.term == "2") ? "الترم الثاني" : "الترم الأول";
             const tr = document.createElement("tr");
             tr.className = "draggable-row";
             tr.draggable = true;
@@ -559,6 +577,7 @@
                     <input type="checkbox" class="lesson-checkbox" data-index="${idx}" onchange="toggleRowSelection(this)">
                 </td>
                 <td>${l.grade}</td>
+                <td>${termText}</td>
                 <td>${l.branch}</td>
                 <td><strong>${l.title}</strong></td>
                 <td style="text-align: center;"><span class="drag-handle" title="اضغط واسحب لتغيير الترتيب">☰</span></td>
@@ -663,11 +682,11 @@
         }
 
         if(keys.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
             return;
         }
 
-        keys.forEach(code => {
+        keys.forEach((code, index) => {
             const s = students[code];
             const statusText = s.status === 'active' ? '🟢 نشط' : '🔴 اشتراك ملغي';
             const toggleBtnText = s.status === 'active' ? 'حظر وإلغاء' : 'تفعيل الحساب';
@@ -675,6 +694,7 @@
 
             tbody.innerHTML += `
                 <tr>
+                    <td style="text-align: center; font-weight: 800; color: #64748b;">${index + 1}</td>
                     <td><strong>${s.name}</strong></td>
                     <td><code style="background:#f1f5f9; padding:4px 8px; border-radius:6px; font-family:monospace; font-weight:700;">${code}</code></td>
                     <td>${statusText}</td>
@@ -765,6 +785,7 @@
 
     async function saveLesson() {
         const grade = document.getElementById('lesson-grade').value;
+        const term = document.getElementById('lesson-term') ? document.getElementById('lesson-term').value : "1";
         const branch = document.getElementById('lesson-branch').value;
         const title = document.getElementById('title').value.trim();
         const img = document.getElementById('img').value.trim();
@@ -774,10 +795,13 @@
         const url_sol = document.getElementById('url_sol').value.trim();
         const url_exam = document.getElementById('url_exam').value.trim();
         const url_essay = document.getElementById('url_essay').value.trim(); 
+        const duration = document.getElementById('duration').value.trim();
 
         if(!title) return alert("عنوان الدرس مطلوب!");
 
-        const data = { grade, branch, title, img, url_expl, url_notes, url_work, url_sol, url_exam, url_essay };
+        const data = { grade, term, branch, title, img, duration, url_expl, url_notes, url_work, url_sol, url_exam, url_essay };
+        const addedDate = (editIndex > -1) ? lessons[editIndex].added : new Date().toISOString().slice(0, 10);
+        if (addedDate) data.added = addedDate;
 
         if(editIndex > -1) {
             lessons[editIndex] = data;
@@ -799,9 +823,11 @@
         editIndex = idx;
         const l = lessons[idx];
         document.getElementById('lesson-grade').value = l.grade;
+        if(document.getElementById('lesson-term')) document.getElementById('lesson-term').value = l.term || "1";
         document.getElementById('lesson-branch').value = l.branch;
         document.getElementById('title').value = l.title;
         document.getElementById('img').value = l.img || "";
+        document.getElementById('duration').value = l.duration || "";
         document.getElementById('url_expl').value = l.url_expl || "";
         document.getElementById('url_notes').value = l.url_notes || ""; 
         document.getElementById('url_work').value = l.url_work || "";
