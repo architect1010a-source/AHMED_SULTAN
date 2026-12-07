@@ -2,171 +2,123 @@
   "lessons": [
     {
       "grade": "6",
-      "term": "1",
       "branch": "جبر",
       "title": "الدرس 1: قابلية القسمة",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/E31VENqOvAg?si=ZnjmXgkq3Ncw3qMQ",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams6/kabeliat_alkesma.html",
-      "url_essay": ""
+      "url_exam": "exams6/kabeliat_alkesma.html"
     },
     {
       "grade": "1_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "التناسب",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/qoC9quP48QY?si=vGgmHulgU8AT4uLw",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams1/1tanasob.html",
-      "url_essay": ""
+      "url_exam": "exams1/1tanasob.html"
     },
     {
       "grade": "1_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "مقياس الرسم",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/hWBtnAFnFhY?si=PYOqzvkNPBp4965P",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams1/2mekyas-rasm.html",
-      "url_essay": ""
+      "url_exam": "exams1/2mekyas-rasm.html"
     },
     {
       "grade": "1_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "التقسيم التناسبي",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/VvJpRTnlA3w?si=Zl4cNFlUmi6oTRyP",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams1/3exam-altaqseem-altanasobi.html",
-      "url_essay": ""
+      "url_exam": "exams1/3exam-altaqseem-altanasobi.html"
     },
     {
       "grade": "1_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "النسبة المئوية",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/D55__S4UQrs?si=vkfKE3KrBhLNQk_R",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams1/4exam-alnisba-almeawya.html",
-      "url_essay": ""
+      "url_exam": "exams1/4exam-alnisba-almeawya.html"
     },
     {
       "grade": "6",
-      "term": "1",
       "branch": "جبر",
       "title": "تحليل العدد إلى عوامله الأولية",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/QWcgl7v-ZWo?si=i7r3VCJAunTCHWQD",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams6/tahlel_aladd_ela_awamiloh_alawalia.html",
-      "url_essay": ""
+      "url_exam": "exams6/tahlel_aladd_ela_awamiloh_alawalia.html"
     },
     {
       "grade": "6",
-      "term": "1",
       "branch": "جبر",
       "title": "كتابة تعبيرات عددية باستخدام ع.م.أ",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/UJKD_EIfWvQ?si=8w4uK7zsHUu1C8AD",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams6/ketabet_taberat_adadia.html",
-      "url_essay": ""
+      "url_exam": "exams6/ketabet_taberat_adadia.html"
     },
     {
       "grade": "6",
-      "term": "1",
       "branch": "جبر",
       "title": "تحليل المضاعف المشترك الأصغر",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/dIHyCpuDOd8?si=k4v3NB3tWnPQXuXF",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams6/tahlil_aalmodaaf_almoshtak_alasgr.html",
-      "url_essay": ""
+      "url_exam": "exams6/tahlil_aalmodaaf_almoshtak_alasgr.html"
     },
     {
       "grade": "2_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "الاعداد الحقيقية",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/n_9AaFMZHKY?si=O1-L6Lt9oNar0AeV",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams2/aladad_alhakikia.html",
-      "url_essay": ""
+      "url_exam": "exams2/aladad_alhakikia.html"
     },
     {
       "grade": "2_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "الفترات والعمليات عليها",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/veqWcc0mC1A?si=FPxBXLPGtYiUqts2",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams2/alftarat.html",
-      "url_essay": ""
+      "url_exam": "exams2/alftarat.html"
     },
     {
       "grade": "2_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "العمليات على الاعداد الحقيقية",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/mAlaqpir8yE?si=lEjInfp1bw1RRiTA",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams2/El3amalyat_3ala_ElA3dad_El7aqiqya.html",
-      "url_essay": ""
+      "url_exam": "exams2/El3amalyat_3ala_ElA3dad_El7aqiqya.html"
     },
     {
       "grade": "2_prep",
-      "term": "1",
       "branch": "جبر",
       "title": "قوانين الجذور الربيعية والتكعيبية",
       "img": "",
-      "duration": "",
       "url_expl": "https://youtu.be/n7q2Z0IkeuY?si=H-Zr3y1p7J8W3-Hj",
-      "url_notes": "",
       "url_work": "",
       "url_sol": "",
-      "url_exam": "exams2/kwanin_algzoor.html",
-      "url_essay": ""
+      "url_exam": "exams2/kwanin_algzoor.html"
     }
   ],
   "allowedCodes": {
@@ -178,35 +130,5 @@
       "name": "روان احمد",
       "status": "active"
     }
-  },
-  "gradesConfig": [
-    {
-      "id": "6",
-      "title": "الصف السادس الابتدائي",
-      "desc": "تأسيس هندسي وحسابي متين وبداية طريق الأذكياء",
-      "img": "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=600&q=80",
-      "colorClass": "border-yellow"
-    },
-    {
-      "id": "1_prep",
-      "title": "الصف الأول الاعدادي",
-      "desc": "أهلاً بك في عالم المفاهيم الجبرية والتحليلات الهندسية الفاخرة",
-      "img": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
-      "colorClass": "border-purple"
-    },
-    {
-      "id": "2_prep",
-      "title": "الصف الثاني الاعدادي",
-      "desc": "تعميق النظريات وحل المعادلات الرياضية الكبرى بثقة وإتقان",
-      "img": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80",
-      "colorClass": "border-green"
-    },
-    {
-      "id": "3_prep",
-      "title": "الصف الثالث الاعدادي",
-      "desc": "سنة الشهادة الحاسمة.. نحو القمة والدرجات النهائية دائماً",
-      "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
-      "colorClass": "border-orange"
-    }
-  ]
+  }
 }
