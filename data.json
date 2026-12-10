@@ -1429,6 +1429,21 @@
       "url_exam": "",
       "url_essay": "",
       "added": "2026-12-10"
+    },
+    {
+      "grade": "1_prep",
+      "term": "1",
+      "branch": "مراجعات",
+      "title": "مراجعة ليلة الامتحان",
+      "img": "",
+      "duration": "",
+      "url_expl": "https://youtu.be/85J8RoASYcU?si=av4pMZ3qPrXr0EKu",
+      "url_notes": "",
+      "url_work": "",
+      "url_sol": "",
+      "url_exam": "",
+      "url_essay": "",
+      "added": "2026-12-10"
     }
   ],
   "allowedCodes": {
