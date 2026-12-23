@@ -758,6 +758,7 @@
 
             document.getElementById("display-student-name").innerText = "الطالب: " + verifiedStudentName;
             document.getElementById("raw-score-string").innerText = totalAcquiredScore + " / 30";
+            if (typeof reportExamResult === 'function') { reportExamResult(totalAcquiredScore, 30); }
             document.getElementById("count-correct-node").innerText = correctAnswersCount;
             document.getElementById("count-wrong-node").innerText = wrongAnswersCount;
 
@@ -822,5 +823,6 @@
             location.reload();
         }
     </script>
+    <script src="../exam-report.js"></script>
 </body>
 </html>
