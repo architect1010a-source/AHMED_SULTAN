@@ -1895,7 +1895,8 @@
     },
     "6010": {
       "name": "جودي رائف",
-      "status": "active"
+      "status": "active",
+      "resetAt": 1798071364838
     },
     "6015": {
       "name": "حذيفة احمد عبد القوي",
@@ -2975,5 +2976,6 @@
       "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
       "colorClass": "border-orange"
     }
-  ]
+  ],
+  "termsOpen": {}
 }
