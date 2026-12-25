@@ -789,6 +789,7 @@
 
             document.getElementById("display-student-name").innerText = `الطالب: ${verifiedStudentName}`;
             document.getElementById("raw-score-string").innerText = `${totalAcquiredScore} / 20`;
+            if (typeof reportExamResult === 'function') { reportExamResult(totalAcquiredScore, 20); }
             
             let badgeNode = document.getElementById("rank-badge-node");
             badgeNode.className = "badge-rank";
@@ -854,5 +855,6 @@
             location.reload();
         }
     </script>
+    <script src="../exam-report.js"></script>
 </body>
 </html>
