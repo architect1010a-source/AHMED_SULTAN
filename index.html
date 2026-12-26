@@ -78,10 +78,14 @@
         }
         .warning-box {
             background: #1e293b; padding: 40px 30px; border-radius: 24px;
-            border: 2px solid #ef4444; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 2px solid #22c55e; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
             max-width: 465px; width: 100%;
         }
-        .warning-box h3 { color: #ef4444; font-weight: 900; font-size: 1.6rem; margin-bottom: 15px; }
+        .warning-box h3 { color: #22c55e; font-weight: 900; font-size: 1.6rem; margin-bottom: 8px; }
+        .warning-box .sec-welcome { color: #f8fafc; font-weight: 800; font-size: 1.15rem; margin-bottom: 18px; }
+        .warning-box .sec-note { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.5); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; text-align: right; }
+        .warning-box .sec-note b { display: block; color: #fbbf24; font-size: 1rem; margin-bottom: 6px; }
+        .warning-box .sec-note span { color: #e2e8f0; font-weight: 600; font-size: 0.95rem; line-height: 1.8; }
         .warning-box p { color: #cbd5e1; font-weight: 600; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.7; }
         .warning-btns { display: flex; gap: 15px; }
         .btn-agree { background: #22c55e; width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border:none; color:white; cursor:pointer;}
@@ -383,11 +387,15 @@
 <!-- شاشة التحذير الأمني الذكية -->
 <div id="security-modal">
     <div class="warning-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" style="width: 60px; height: 60px; margin-bottom: 15px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        <h3>⚠️ تعليمات أمنية هامة!</h3>
-        <p><strong>احذر:</strong> مشاركة هذا الكود مع أي شخص آخر أو تشغيله على أكثر من جهاز قد يعرض حسابك ومنصتك للغلق النهائي فوراً والتحقيق القانوني.</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" style="width: 64px; height: 64px; margin-bottom: 12px;"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12.5 11 15.5 16 9.5"></polyline></svg>
+        <h3>✅ تم تفعيل كودك بنجاح!</h3>
+        <div class="sec-welcome" id="sec-welcome"></div>
+        <div class="sec-note">
+            <b>📌 معلومة مهمة قبل ما تبدأ</b>
+            <span>الكود ده خاص بيك وحدك. مشاركته مع أي شخص آخر أو استخدامه على أكثر من جهاز ممكن يتسبب في إيقاف اشتراكك.</span>
+        </div>
         <div class="warning-btns">
-            <button class="btn-agree" onclick="acceptSecurityWarning()">✅ أوافق على الشروط</button>
+            <button class="btn-agree" onclick="acceptSecurityWarning()">فهمت، ابدأ المذاكرة 🚀</button>
         </div>
     </div>
 </div>
@@ -723,7 +731,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.26-a';
+    const APP_VERSION = 'v2026.12.26-b';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -785,6 +793,7 @@
                     } else {
                         window.tempStudentData = { code: code, lessons: data.lessons, name: student.name, student: student };
                         document.getElementById('login-overlay').style.display = 'none';
+                        document.getElementById('sec-welcome').textContent = 'أهلاً يا ' + (student.name || 'بطل') + ' 👋';
                         document.getElementById('security-modal').style.display = 'flex';
                     }
                 } else {
