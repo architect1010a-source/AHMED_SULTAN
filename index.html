@@ -723,7 +723,7 @@
         }
     }
 
-    const APP_VERSION = 'v2026.12.25-a';
+    const APP_VERSION = 'v2026.12.26-a';
     let loginPickedGrade = null;
 
     function gradeTitleById(id) { const g = gradesConfig.find(x => x.id === id); return g ? g.title : id; }
@@ -1028,13 +1028,11 @@
         
         const allGradeLessons = lessons.filter(l => l.grade === selectedGradeId && String(l.term || '1') === selectedTerm);
         
-        let isPrevLessonCompleted = true; 
         const lessonsWithLockStatus = allGradeLessons.map((l, index) => {
             const lessonKey = `${selectedGradeId}_${l.title}`;
             const isCompleted = completedLessons.includes(lessonKey);
             const isFree = (index === 0);
-            const isLockedSeq = !isPrevLessonCompleted;
-            isPrevLessonCompleted = isCompleted;
+            const isLockedSeq = false; // لا يوجد قفل تسلسلي: كل دروس صف المشترك مفتوحة
             
             return { ...l, lessonKey, isCompleted, isFree, isLockedSeq };
         });
